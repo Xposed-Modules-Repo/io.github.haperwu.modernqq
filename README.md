@@ -7,7 +7,8 @@ the protocol.
 - **Scope**: QQ — `com.tencent.mobileqq` (NT architecture)
 - **Requires**: Android 8.0+ (minSdk 26), root + LSPosed 2.x with libxposed API 101/102
 - **Framework API**: `io.github.libxposed:api` 102 (`XposedProvider` service entry, static scope)
-- **Signature**: release APK signed with the project key; updates install over previous versions
+- **Signature**: release APK signed with the project key; updates install over previous versions.
+  Versions 0.1.0 and earlier were signed with a different key — uninstall them before installing 0.1.1 or later
 
 ## How it works
 
@@ -31,7 +32,7 @@ null/false result instead of throwing, so a missing obfuscated name degrades one
 - Login guard: UI is only mounted after QQ reports a logged-in account; before that it retries quietly
 - Native fallback: a profile entry hides the overlay and shows stock QQ, with a floating "back to ModernQQ" button
 
-## Known limitations in 0.1.0
+## Known limitations
 
 Group management actions, MarketFace/sticker sending, in-app voice recording, group files and wallet pages are still
 being adapted to QQ's channel differences; they degrade to a "requires QQ host" hint rather than failing hard.
